@@ -1,0 +1,126 @@
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { SplitText } from 'gsap/SplitText'
+import './Contacto.css'
+
+gsap.registerPlugin(SplitText)
+
+// Three.js se carga aparte para que el texto aparezca de inmediato
+const EscenaContacto = lazy(() => import('../components/EscenaContacto.jsx'))
+
+/*
+ * Cambia aquí tu usuario de Instagram (sin @).
+ * Todos los botones de la página usan este valor.
+ */
+const INSTAGRAM_USUARIO = 'tu_usuario'
+
+const INSTAGRAM_PERFIL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`
+const INSTAGRAM_MENSAJE = `https://ig.me/m/${INSTAGRAM_USUARIO}`
+
+function IconoInstagram() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.3" cy="6.7" r="1" className="ct-icono__punto" />
+    </svg>
+  )
+}
+
+function IconoMensaje() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12a8 8 0 1 1 3.4 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12Z" />
+      <path d="M8.5 13.5l2.6-2.8 2.2 1.9 2.2-2.6" />
+    </svg>
+  )
+}
+
+function Flecha() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  )
+}
+
+function Contacto() {
+  const raizRef = useRef(null)
+
+  useEffect(() => {
+    document.body.classList.add('tema-oscuro')
+    return () => document.body.classList.remove('tema-oscuro')
+  }, [])
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        const titulo = SplitText.create('.ct-titulo', {
+          type: 'words',
+          mask: 'words',
+          wordsClass: 'ct-palabra',
+        })
+        gsap
+          .timeline({ defaults: { ease: 'expo.out' }, delay: 0.35 })
+          .from(titulo.words, { yPercent: 110, duration: 1.3, stagger: 0.06 })
+          .from('.ct-sub', { autoAlpha: 0, y: 14, duration: 1 }, 0.5)
+          .from('.ct-cta', { autoAlpha: 0, y: 16, scale: 0.96, duration: 1 }, 0.65)
+          .from('.ct-redes > *', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.85)
+      },
+      raizRef.current,
+    )
+    return () => mm.revert()
+  }, [])
+
+  return (
+    <main className="ct" ref={raizRef}>
+      <div className="ct-fondo" aria-hidden="true" />
+      <Suspense fallback={null}>
+        <EscenaContacto className="ct-escena" />
+      </Suspense>
+      <div className="ct-grano" aria-hidden="true" />
+
+      <section className="ct-centro">
+        <h1 className="ct-titulo">
+          Hablemos de tecnología.
+          <br />
+          Tu consulta, lista para el futuro.
+        </h1>
+
+        <p className="ct-sub">
+          ¿Dudas sobre los cursos, fechas o temas? Escríbenos y te respondemos.
+        </p>
+
+        <a className="ct-cta" href={INSTAGRAM_MENSAJE} target="_blank" rel="noopener noreferrer">
+          <span className="ct-cta__texto">Escríbenos</span>
+          <span className="ct-cta__flecha">
+            <Flecha />
+          </span>
+        </a>
+      </section>
+
+      <nav className="ct-redes" aria-label="Instagram de InfoSalud">
+        <a className="ct-red" href={INSTAGRAM_PERFIL} target="_blank" rel="noopener noreferrer">
+          <IconoInstagram />
+          <span className="ct-red__texto">
+            <span className="ct-red__titulo">Instagram</span>
+            <span className="ct-red__detalle">@{INSTAGRAM_USUARIO}</span>
+          </span>
+          <Flecha />
+        </a>
+        <a className="ct-red" href={INSTAGRAM_MENSAJE} target="_blank" rel="noopener noreferrer">
+          <IconoMensaje />
+          <span className="ct-red__texto">
+            <span className="ct-red__titulo">Mensaje directo</span>
+            <span className="ct-red__detalle">Respuesta por DM</span>
+          </span>
+          <Flecha />
+        </a>
+      </nav>
+    </main>
+  )
+}
+
+export default Contacto

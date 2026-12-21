@@ -1,0 +1,286 @@
+/* ==========================================================
+   Contacto — InfoSalud
+   Escena 3D a pantalla completa, titular centrado y accesos
+   a Instagram abajo.
+   ========================================================== */
+
+.ct {
+  --noche: #061a2b;
+  --crema: #f0ebde;
+  --crema-60: rgba(240, 235, 222, 0.62);
+  --linea: rgba(240, 235, 222, 0.14);
+  --celeste: #5c9dff;
+  --curva: cubic-bezier(0.65, 0, 0.35, 1);
+
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 16px) var(--gutter) 40px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--crema);
+  background: var(--noche);
+}
+
+.ct-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(55% 45% at 50% 45%, rgba(47, 123, 240, 0.32), transparent 72%),
+    radial-gradient(50% 40% at 85% 15%, rgba(92, 157, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #082342 0%, var(--noche) 70%);
+}
+
+.ct-escena {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.ct-escena canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ct-grano {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: ct-grano 0.9s steps(4) infinite;
+}
+
+@keyframes ct-grano {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Bloque central ---------- */
+
+.ct-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 1200px;
+}
+
+.ct-titulo {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(36px, 6.2vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(6, 26, 43, 0.45);
+}
+
+/* margen para que la máscara no corte acentos */
+.ct-titulo .ct-palabra {
+  padding-top: 0.08em;
+  margin-top: -0.08em;
+}
+
+.ct-sub {
+  margin: clamp(18px, 2.4vw, 28px) 0 clamp(28px, 3.6vw, 44px);
+  max-width: 34ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: var(--crema-60);
+}
+
+/* Botón principal: píldora oscura + cuadro claro con flecha */
+.ct-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 7px 7px 7px 24px;
+  border-radius: 14px;
+  background: rgba(4, 17, 31, 0.92);
+  border: 1px solid rgba(240, 235, 222, 0.12);
+  color: var(--crema);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  transition: border-color 0.5s var(--curva), transform 0.5s var(--curva);
+}
+
+/* El texto lleva un barrido de luz que lo recorre */
+.ct-cta__texto {
+  background: linear-gradient(
+    100deg,
+    var(--crema) 0%,
+    var(--crema) 40%,
+    var(--celeste) 50%,
+    var(--crema) 60%,
+    var(--crema) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ct-barrido 3.6s var(--curva) infinite;
+}
+
+@keyframes ct-barrido {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: 0% 0; }
+}
+
+.ct-cta__flecha {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  background: var(--crema);
+  color: var(--noche);
+  overflow: hidden;
+  transition: width 0.5s var(--curva);
+}
+
+.ct-cta svg,
+.ct-red > svg:last-child {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--curva);
+}
+
+@media (hover: hover) {
+  .ct-cta:hover {
+    border-color: rgba(92, 157, 255, 0.45);
+  }
+
+  .ct-cta:hover .ct-cta__flecha {
+    width: 58px;
+  }
+
+  .ct-cta:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.ct-cta:focus-visible,
+.ct-red:focus-visible {
+  outline: 1px solid var(--crema);
+  outline-offset: 4px;
+}
+
+/* ---------- Botones de Instagram ---------- */
+
+.ct-redes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.ct-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 250px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 14px;
+  color: var(--crema);
+  text-decoration: none;
+  background: rgba(240, 235, 222, 0.07);
+  border: 1px solid var(--linea);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background-color 0.5s var(--curva), border-color 0.5s var(--curva);
+}
+
+.ct-red > svg:first-child {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 10px;
+  background: rgba(240, 235, 222, 0.1);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ct-icono__punto {
+  fill: currentColor;
+  stroke: none;
+}
+
+.ct-red__texto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.ct-red__titulo {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ct-red__detalle {
+  font-size: 12.5px;
+  color: var(--crema-60);
+}
+
+.ct-red > svg:last-child {
+  opacity: 0.5;
+  transition: transform 0.5s var(--curva), opacity 0.5s var(--curva);
+}
+
+@media (hover: hover) {
+  .ct-red:hover {
+    background: rgba(240, 235, 222, 0.12);
+    border-color: rgba(240, 235, 222, 0.24);
+  }
+
+  .ct-red:hover > svg:last-child {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .ct-redes {
+    width: 100%;
+  }
+
+  .ct-red {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-grano,
+  .ct-cta__texto {
+    animation: none;
+  }
+}

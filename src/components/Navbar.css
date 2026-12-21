@@ -1,0 +1,336 @@
+/* ---------- Barra de navegación ---------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  animation: nav-enter 1s var(--ease-out) both;
+}
+
+@keyframes nav-enter {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.nav__inner {
+  height: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo__mark {
+  flex: none;
+  border-radius: 13px;
+  box-shadow: 0 6px 18px -8px rgba(26, 95, 208, 0.6);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.nav__brand:hover .logo__mark {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.logo__cross {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: logo-draw 1.4s 0.3s var(--ease-out) forwards;
+}
+
+.logo__node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-pulse 3.2s var(--ease-in-out) infinite;
+}
+
+.logo__node--2 { animation-delay: 0.8s; }
+.logo__node--3 { animation-delay: 1.6s; }
+.logo__node--4 { animation-delay: 2.4s; }
+
+@keyframes logo-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes logo-pulse {
+  0%, 70%, 100% { transform: scale(1); opacity: 0.85; }
+  35% { transform: scale(1.35); opacity: 1; }
+}
+
+.logo__word {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--navy-800);
+  font-variation-settings: 'opsz' 48;
+}
+
+.logo__word span {
+  color: var(--blue-600);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ---------- Menú ---------- */
+
+.nav__menu ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 28px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__menu li {
+  animation: nav-item 0.9s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i) * 0.09s);
+}
+
+@keyframes nav-item {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 8px 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy-700);
+  letter-spacing: 0.01em;
+}
+
+/*
+ * Al pasar el cursor el texto "se enciende" con un parpadeo breve,
+ * como una luz que arranca. La línea inferior crece desde el centro.
+ */
+.nav__link-text {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  transition: color 0.4s var(--ease-out);
+}
+
+/* La página activa solo lleva la línea; el texto se marca únicamente
+   con el cursor encima (o al navegar con teclado) */
+.nav__link:focus-visible .nav__link-text {
+  color: var(--blue-600);
+  animation: encender 0.55s linear both;
+}
+
+@media (hover: hover) {
+  .nav__link:hover .nav__link-text {
+    color: var(--blue-600);
+    animation: encender 0.55s linear both;
+  }
+
+  .nav__link:hover::before {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .nav__link--cta:hover .nav__link-text {
+    color: var(--white);
+  }
+
+  .nav--oscuro .nav__link:hover .nav__link-text {
+    color: #fff;
+  }
+
+  .nav--oscuro .nav__link--cta:hover .nav__link-text {
+    color: #061a2b;
+  }
+}
+
+@keyframes encender {
+  0% { opacity: 0.45; }
+  10% { opacity: 1; }
+  18% { opacity: 0.55; }
+  30% { opacity: 1; }
+  42% { opacity: 0.8; }
+  58%, 100% { opacity: 1; }
+}
+
+.nav__link::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--blue-600);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.4s var(--ease-out);
+}
+
+.nav__link:focus-visible::before,
+.nav__link.is-active::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.nav__link:focus-visible {
+  outline: none;
+}
+
+.nav__link--cta {
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--navy-800);
+}
+
+/* El botón no lleva línea */
+.nav__link--cta::before {
+  display: none;
+}
+
+.nav__link--cta:focus-visible .nav__link-text {
+  color: var(--white);
+}
+
+/* ---------- Botón móvil ---------- */
+
+.nav__toggle {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.nav__toggle span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  background: var(--navy-800);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.nav__toggle span:first-child { transform: translateY(-4px); }
+.nav__toggle span:last-child { transform: translateY(4px); }
+
+.nav--open .nav__toggle span:first-child { transform: rotate(45deg); }
+.nav--open .nav__toggle span:last-child { transform: rotate(-45deg); }
+
+@media (max-width: 760px) {
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: circle(0 at calc(100% - 44px) 42px);
+    transition: clip-path 0.7s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .nav--open .nav__menu {
+    clip-path: circle(150% at calc(100% - 44px) 42px);
+    pointer-events: auto;
+  }
+
+  .nav__menu ul {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav__link {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+  }
+
+  .nav__link--cta {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    margin-top: 12px;
+    padding: 14px 32px;
+  }
+}
+
+/* ---------- Variante oscura (página Sobre mí) ---------- */
+
+.nav--oscuro {
+  --crema: #f0ebde;
+}
+
+.nav--oscuro .logo__word {
+  color: var(--crema);
+}
+
+.nav--oscuro .logo__word span {
+  color: var(--blue-400);
+}
+
+.nav--oscuro .nav__link {
+  color: var(--crema);
+}
+
+.nav--oscuro .nav__link::before {
+  background: var(--blue-400);
+}
+
+.nav--oscuro .nav__link:focus-visible .nav__link-text {
+  color: #fff;
+}
+
+.nav--oscuro .nav__link--cta {
+  color: #061a2b;
+  background: var(--crema);
+}
+
+.nav--oscuro .nav__link--cta:focus-visible .nav__link-text {
+  color: #061a2b;
+}
+
+.nav--oscuro .nav__toggle {
+  background: transparent;
+  border-color: rgba(240, 235, 222, 0.2);
+}
+
+.nav--oscuro .nav__toggle span {
+  background: var(--crema);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__link-text {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav--oscuro .nav__menu {
+    background: #061a2b;
+  }
+}

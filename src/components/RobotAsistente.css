@@ -1,0 +1,22 @@
+.robot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* Halo de fondo, como el núcleo del visual anterior */
+.robot::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 123, 240, 0.22) 0%, rgba(47, 123, 240, 0) 68%);
+  pointer-events: none;
+}
+
+.robot canvas {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

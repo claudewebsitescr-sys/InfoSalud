@@ -1,0 +1,67 @@
+.tp {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* sobre navbar y reproductor, bajo la pantalla de carga */
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tp__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #061a2b;
+  will-change: transform;
+}
+
+.tp__panel--sup {
+  top: 0;
+  /* textura de líneas de barrido, casi imperceptible */
+  background-image: repeating-linear-gradient(0deg, rgba(240, 235, 222, 0.025) 0 1px, transparent 1px 4px);
+}
+
+.tp__panel--inf {
+  bottom: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(240, 235, 222, 0.025) 0 1px, transparent 1px 4px);
+}
+
+.tp__linea {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  margin-top: -0.5px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, transparent, #5c9dff 20%, #bcd6ff 50%, #5c9dff 80%, transparent);
+  box-shadow: 0 0 12px 1px rgba(92, 157, 255, 0.55);
+}
+
+.tp__texto {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(240, 235, 222, 0.55);
+  white-space: nowrap;
+}
+
+.tp__etiqueta {
+  left: var(--gutter);
+  bottom: 18px;
+}
+
+.tp__destino {
+  left: var(--gutter);
+  top: 16px;
+  color: #f0ebde;
+  font-size: 12px;
+}
+
+.tp__contador {
+  right: var(--gutter);
+  top: 16px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,147 @@
+/* ---------- Pantalla de entrada ---------- */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 45%, var(--blue-50), transparent 70%),
+    var(--white);
+  transition:
+    clip-path 1s var(--ease-in-out),
+    opacity 1s var(--ease-in-out);
+  clip-path: inset(0 0 0 0);
+}
+
+.intro--saliendo {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.intro__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.intro__logo {
+  transform: scale(1.5);
+  animation: intro-logo 1.2s var(--ease-out) both;
+}
+
+.intro--saliendo .intro__logo {
+  transition: transform 0.8s var(--ease-in-out), opacity 0.6s;
+  transform: scale(1.3) translateY(-20px);
+  opacity: 0;
+}
+
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(1.35) translateY(12px);
+  }
+}
+
+/* Barra de carga */
+.intro__bar {
+  width: 180px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue-100);
+  overflow: hidden;
+  transition: opacity 0.4s, height 0.4s;
+}
+
+.intro__bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--blue-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-load 1.1s 0.2s var(--ease-in-out) forwards;
+}
+
+@keyframes intro-load {
+  to { transform: scaleX(1); }
+}
+
+.intro--saliendo .intro__bar,
+.intro--esperando .intro__bar {
+  opacity: 0;
+}
+
+.intro--esperando {
+  cursor: pointer;
+}
+
+/* Indicación de toque: aparece justo cuando termina la barra */
+.intro__tap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: -46px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--navy-700);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.intro--esperando .intro__tap {
+  opacity: 1;
+  transform: none;
+}
+
+.intro--saliendo .intro__tap {
+  opacity: 0;
+}
+
+.intro__ring {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue-600);
+}
+
+.intro__ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--blue-500);
+  animation: intro-ring 1.8s var(--ease-out) infinite;
+}
+
+@keyframes intro-ring {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+.intro__foot {
+  position: absolute;
+  bottom: 32px;
+  left: 16px;
+  right: 16px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  animation: intro-logo 1.2s 0.3s var(--ease-out) both;
+}
