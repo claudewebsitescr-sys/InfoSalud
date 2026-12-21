@@ -7,16 +7,6 @@ import './Home.css'
 // Three.js pesa: se carga aparte para no retrasar el texto del hero
 const RobotAsistente = lazy(() => import('../components/RobotAsistente.jsx'))
 
-const TEMAS = [
-  'Expediente clínico digital',
-  'Inteligencia artificial',
-  'Telemedicina',
-  'Análisis de datos clínicos',
-  'Imagenología digital',
-  'Ciberseguridad y privacidad',
-  'Herramientas para la consulta',
-]
-
 const ETIQUETAS = [
   { texto: 'Diagnóstico', clase: 'tag--a' },
   { texto: 'Imagenología', clase: 'tag--b' },
@@ -93,6 +83,13 @@ function Home() {
     }
   }, [decir, callar])
 
+  // En celular la página de inicio queda fija (sin scroll)
+  useEffect(() => {
+    const raiz = document.documentElement
+    raiz.classList.add('inicio-fijo')
+    return () => raiz.classList.remove('inicio-fijo')
+  }, [])
+
   // Paralaje sutil del bloque visual con el cursor
   useEffect(() => {
     const el = visualRef.current
@@ -156,7 +153,7 @@ function Home() {
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </Link>
-              <Link to="/sobre-mi" className="btn btn--ghost">
+              <Link to="/sobre-mi" className="btn btn--ghost btn--cronograma">
                 Cronograma
               </Link>
             </div>
@@ -186,18 +183,6 @@ function Home() {
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee__track">
-          {[...TEMAS, ...TEMAS].map((t, i) => (
-            <span className="marquee__item" key={i}>
-              {t}
-              <svg viewBox="0 0 12 12">
-                <path d="M6 1v10M1 6h10" />
-              </svg>
-            </span>
-          ))}
-        </div>
-      </div>
     </main>
   )
 }

@@ -77,6 +77,12 @@
   max-width: 1200px;
 }
 
+/* La máscara de SplitText recortaba los descendentes (g, p, y) */
+.ct-palabra-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
 .ct-titulo {
   margin: 0;
   font-family: var(--font-sans);
@@ -268,6 +274,21 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 560px) {
+  .ct {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  /* Fondo menos oscuro y con más variación de azules */
+  .ct-fondo {
+    background:
+      linear-gradient(180deg, rgba(6, 26, 43, 0.5) 0%, rgba(6, 26, 43, 0) 18%, rgba(6, 26, 43, 0) 80%, rgba(6, 26, 43, 0.55) 100%),
+      radial-gradient(70% 38% at 50% 38%, rgba(47, 123, 240, 0.42), transparent 72%),
+      radial-gradient(60% 30% at 100% 8%, rgba(92, 157, 255, 0.28), transparent 70%),
+      radial-gradient(55% 28% at 0% 72%, rgba(47, 123, 240, 0.24), transparent 70%),
+      radial-gradient(60% 25% at 90% 100%, rgba(92, 157, 255, 0.2), transparent 70%),
+      linear-gradient(180deg, #0f3563 0%, #0b2a4f 55%, #0a2546 100%);
+  }
+
   .ct-redes {
     width: 100%;
   }

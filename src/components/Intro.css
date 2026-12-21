@@ -103,6 +103,7 @@
 .intro--esperando .intro__tap {
   opacity: 1;
   transform: none;
+  transition-delay: 0.35s;
 }
 
 .intro--saliendo .intro__tap {

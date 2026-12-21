@@ -52,10 +52,12 @@
 }
 
 .soon__back {
+  display: inline-block;
+  padding-top: 12px;
   font-weight: 600;
   color: var(--navy-700);
   border-bottom: 1.5px solid var(--blue-200);
-  padding-bottom: 2px;
+  padding-bottom: 10px;
   transition: border-color 0.3s;
 }
 

@@ -13,12 +13,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
  * (o cambia las rutas). Mientras no existan se muestra un recuadro de respaldo.
  */
 const FOTOS = {
-  retrato: { src: '/images/sobre-mi/retrato.jpg', alt: 'Retrato del instructor de InfoSalud' },
-  consulta: { src: '/images/sobre-mi/consulta.jpg', alt: 'Tecnología en la consulta médica' },
-  clase: { src: '/images/sobre-mi/clase.jpg', alt: 'Médicos en una sesión del curso' },
-  grupo: { src: '/images/sobre-mi/grupo.jpg', alt: 'Grupo de profesionales de la salud aprendiendo' },
-  investigacion: { src: '/images/sobre-mi/investigacion.jpg', alt: 'Investigación científica en salud' },
-  sistemas: { src: '/images/sobre-mi/sistemas.jpg', alt: 'Sistemas de información hospitalaria' },
+  retrato: { src: '/images/sobre-mi/Pacientes.jpg', alt: 'Atención centrada en el paciente' },
+  ia: { src: '/images/sobre-mi/Ia.jpg', alt: 'Inteligencia artificial aplicada a la salud' },
+  informatica: { src: '/images/sobre-mi/Informatica%20medica.jpg', alt: 'Informática médica e historias de salud electrónicas' },
+  datos: { src: '/images/sobre-mi/AnalisisDatos.jpg', alt: 'Análisis de datos en salud' },
+  investigacion: { src: '/images/sobre-mi/InvestigacionSalud.jpg', alt: 'Investigación científica en salud' },
+  sistemas: { src: '/images/sobre-mi/SistemasInformacion.jpg', alt: 'Sistemas de información hospitalaria' },
 }
 
 const LEMA = ['Tecnología', 'con', 'criterio']
@@ -30,19 +30,19 @@ const AREAS = [
     titulo: 'IA en Salud',
     texto:
       'Aplicaciones de inteligencia artificial para diagnóstico, predicción clínica y optimización de procesos sanitarios.',
-    foto: FOTOS.clase,
+    foto: FOTOS.ia,
   },
   {
     titulo: 'Informática Médica',
     texto:
       'Gestión del conocimiento clínico, historias de salud electrónicas y estándares internacionales de interoperabilidad.',
-    foto: FOTOS.consulta,
+    foto: FOTOS.informatica,
   },
   {
     titulo: 'Análisis de Datos',
     texto:
       'Minería de datos en salud, epidemiología computacional y visualización de indicadores clínicos y poblacionales.',
-    foto: FOTOS.grupo,
+    foto: FOTOS.datos,
   },
   {
     titulo: 'Investigación en Salud',

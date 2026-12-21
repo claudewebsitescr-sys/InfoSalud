@@ -228,15 +228,25 @@
   100% { opacity: 0; transform: translateY(6px); }
 }
 
-/* En pantallas táctiles el panel queda siempre visible */
+/* En pantallas táctiles queda solo el botón redondo: el volumen se
+   controla con los botones del teléfono y el panel tapaba el contenido */
 @media (hover: none) {
-  .player__panel {
-    max-width: 220px;
-    opacity: 1;
-    padding: 0 14px 0 16px;
+  .player--open .player__panel {
+    max-width: 0;
+    opacity: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .player {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    padding: 4px;
   }
 
-  .player__range {
-    width: 90px;
+  .player__btn {
+    width: 44px;
+    height: 44px;
   }
 }

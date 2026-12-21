@@ -647,9 +647,41 @@ a:focus-visible .rodar__b {
 }
 
 @media (max-width: 560px) {
+  .sm-etiqueta {
+    gap: 14px;
+  }
+
   .sm-etiqueta .t10 {
-    font-size: 8px;
-    letter-spacing: 1.6px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    line-height: 1.5;
+  }
+
+  /* La etiqueta larga baja a dos líneas alineadas a la derecha */
+  .sm-etiqueta .t10:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .sm-etiqueta .sm-hair {
+    flex: 1 1 24px;
+    min-width: 24px;
+  }
+
+  .sm-hero {
+    padding-bottom: 120px;
+  }
+
+  /* Primera foto: en vertical se centra en el paciente de la pantalla */
+  .sm-film__marco .sm-foto img {
+    object-position: 28% 50%;
+  }
+
+  /* Espacio para que el botón de música no tape la marca final */
+  .sm-marca {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
 
   .sm-hero__tagline {
@@ -671,6 +703,13 @@ a:focus-visible .rodar__b {
   .sm-pilar__foto {
     width: 100%;
     max-width: 280px;
+  }
+}
+
+/* En celular (sin hover) las fotos de las áreas se ven a color */
+@media (hover: none), (max-width: 560px) {
+  .sm-pilar__foto {
+    filter: none;
   }
 }
 

@@ -19,7 +19,7 @@ function Navbar() {
   return (
     <header
       className={`nav ${open ? 'nav--open' : ''} ${
-        ['/sobre-mi', '/contacto'].includes(location.pathname) ? 'nav--oscuro' : ''
+        ['/sobre-mi', '/contacto'].includes(location.pathname) ? 'nav--oscuro' : ''} ${location.pathname === '/contacto' ? 'nav--contacto' : ''
       }`}
     >
       <div className="nav__inner">
