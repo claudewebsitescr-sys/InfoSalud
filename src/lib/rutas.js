@@ -6,7 +6,9 @@
  */
 const cargadores = {
   '/sobre-mi': () => import('../pages/SobreMi.jsx'),
-  '/contacto': () => import('../pages/Contacto.jsx'),
+  // la escena 3D se descarga a la vez, así aparece junto con el texto
+  '/contacto': () =>
+    Promise.all([import('../pages/Contacto.jsx'), import('../components/EscenaContacto.jsx')]).then(([p]) => p),
 }
 
 const enCurso = new Map()

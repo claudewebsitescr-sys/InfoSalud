@@ -299,6 +299,55 @@
   }
 }
 
+/* Celular vertical: página fija a la altura exacta de la pantalla, sin
+   scroll ni franja vacía abajo cuando se oculta la barra del navegador */
+@media (max-width: 760px) and (orientation: portrait) {
+  html.contacto-fijo,
+  html.contacto-fijo body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #0a2546;
+  }
+
+  .ct {
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+    padding-top: calc(var(--nav-h) + env(safe-area-inset-top));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .ct-titulo {
+    font-size: min(36px, 5.8svh);
+  }
+
+  .ct-sub {
+    margin: min(18px, 2.2svh) 0 min(28px, 3.4svh);
+    font-size: min(15px, 2.4svh);
+  }
+
+  .ct-cta__flecha {
+    width: min(46px, 6.4svh);
+    height: min(46px, 6.4svh);
+  }
+
+  .ct-redes {
+    margin-top: min(32px, 3svh);
+    gap: min(12px, 1.6svh);
+  }
+
+  .ct-red {
+    padding-top: min(12px, 1.5svh);
+    padding-bottom: min(12px, 1.5svh);
+  }
+
+  /* El grano se mueve con la GPU sin repintar la pantalla */
+  .ct-grano {
+    will-change: transform;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ct-grano,
   .ct-cta__texto {

@@ -49,7 +49,12 @@ function Contacto() {
 
   useEffect(() => {
     document.body.classList.add('tema-oscuro')
-    return () => document.body.classList.remove('tema-oscuro')
+    // En celular la página queda fija, sin scroll (ver Contacto.css)
+    document.documentElement.classList.add('contacto-fijo')
+    return () => {
+      document.body.classList.remove('tema-oscuro')
+      document.documentElement.classList.remove('contacto-fijo')
+    }
   }, [])
 
   useLayoutEffect(() => {

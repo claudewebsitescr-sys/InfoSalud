@@ -190,21 +190,23 @@ function EscenaContacto({ className = '' }) {
 
     /* ---------- Entrada ---------- */
     items.forEach((it) => it.grupo.scale.setScalar(0.001))
-    gsap.to(
-      items.map((it) => it.grupo.scale),
-      {
-        x: (i) => items[i].escala,
-        y: (i) => items[i].escala,
-        z: (i) => items[i].escala,
-        duration: reducido ? 0 : 1.4,
-        delay: reducido ? 0 : 0.3,
-        stagger: { each: 0.05, from: 'random' },
-        ease: 'back.out(1.7)',
-      },
-    )
-    if (!reducido) {
-      gsap.from(planeta.position, { y: '-=4', duration: 2, delay: 0.2, ease: 'expo.out' })
-      gsap.from(camera.position, { z: CAM_Z + 5, duration: 2.4, ease: 'expo.out' })
+    const entrada = () => {
+      gsap.to(
+        items.map((it) => it.grupo.scale),
+        {
+          x: (i) => items[i].escala,
+          y: (i) => items[i].escala,
+          z: (i) => items[i].escala,
+          duration: reducido ? 0 : 1.4,
+          delay: reducido ? 0 : 0.3,
+          stagger: { each: 0.05, from: 'random' },
+          ease: 'back.out(1.7)',
+        },
+      )
+      if (!reducido) {
+        gsap.from(planeta.position, { y: '-=4', duration: 2, delay: 0.2, ease: 'expo.out' })
+        gsap.from(camera.position, { z: CAM_Z + 5, duration: 2.4, ease: 'expo.out' })
+      }
     }
 
     /* ---------- Cursor: la cámara se desplaza un poco ---------- */
@@ -236,10 +238,25 @@ function EscenaContacto({ className = '' }) {
       camera.lookAt(0, 0, 0)
       renderer.render(scene, camera)
     }
-    gsap.ticker.add(tick)
+
+    /* ---------- Arranque sin tirones ----------
+     * Los shaders se compilan antes de mostrar nada (en paralelo si el
+     * navegador lo permite), así la entrada de los objetos corre fluida
+     * desde el primer cuadro en vez de congelarse un instante. */
+    let vivo = true
+    renderer.domElement.style.opacity = '0'
+    const arrancar = () => {
+      if (!vivo) return
+      gsap.ticker.add(tick)
+      gsap.to(renderer.domElement, { opacity: 1, duration: 0.35, ease: 'power1.out' })
+      entrada()
+    }
+    renderer.compileAsync(scene, camera).then(arrancar, arrancar)
 
     return () => {
+      vivo = false
       gsap.ticker.remove(tick)
+      gsap.killTweensOf(renderer.domElement)
       window.removeEventListener('pointermove', onMove)
       ro.disconnect()
       camX.tween?.kill()
