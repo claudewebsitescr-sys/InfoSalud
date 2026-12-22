@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { descifrar } from '../lib/descifrar.js'
+import { precargar } from '../lib/rutas.js'
 import './TransicionPagina.css'
 
 const NOMBRES = {
@@ -48,11 +49,13 @@ function TransicionPagina() {
       const nombre = NOMBRES[ruta] ?? 'InfoSalud'
       destino.textContent = nombre
       const progreso = { v: 0 }
+      // La descarga empieza ya, mientras la cortina se cierra
+      const lista = precargar(ruta)
 
-      gsap
-        .timeline({ onComplete: () => (ocupadoRef.current = false) })
+      // Cierre: las franjas tapan la pantalla mientras se descifra el destino
+      const cierre = gsap
+        .timeline()
         .set(raiz, { visibility: 'visible' })
-        // cierre
         .to([sup, inf], { yPercent: 0, duration: 0.55, ease: 'power3.inOut' })
         .to(linea, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, 0.35)
         .to(textos, { autoAlpha: 1, duration: 0.25, stagger: 0.05 }, 0.42)
@@ -67,18 +70,30 @@ function TransicionPagina() {
           },
           0.42,
         )
-        // cambio de página bajo la cortina
-        .add(() => {
+
+      // Apertura: se arma aparte y arranca solo cuando la página nueva ya está
+      const abrir = () =>
+        gsap
+          .timeline({
+            onComplete: () => {
+              gsap.set(raiz, { visibility: 'hidden' })
+              gsap.set(linea, { transformOrigin: '0% 50%' })
+              ocupadoRef.current = false
+            },
+          })
+          .to(textos, { autoAlpha: 0, duration: 0.2 }, 0.11)
+          .to(linea, { scaleX: 0, transformOrigin: '50% 50%', duration: 0.35, ease: 'power3.in' }, 0.11)
+          .to(sup, { yPercent: -101, duration: 0.65, ease: 'expo.inOut' }, 0.23)
+          .to(inf, { yPercent: 101, duration: 0.65, ease: 'expo.inOut' }, 0.23)
+
+      // Cambio de página bajo la cortina (si la página aún no llegó, espera cerrada)
+      Promise.all([lista, cierre.then()])
+        .then(() => {
           navigate(ruta)
           window.scrollTo({ top: 0, behavior: 'instant' })
-        }, 0.82)
-        // apertura
-        .to(textos, { autoAlpha: 0, duration: 0.2 }, 0.98)
-        .to(linea, { scaleX: 0, transformOrigin: '50% 50%', duration: 0.35, ease: 'power3.in' }, 0.98)
-        .to(sup, { yPercent: -101, duration: 0.65, ease: 'expo.inOut' }, 1.1)
-        .to(inf, { yPercent: 101, duration: 0.65, ease: 'expo.inOut' }, 1.1)
-        .set(raiz, { visibility: 'hidden' })
-        .set(linea, { transformOrigin: '0% 50%' })
+          abrir()
+        })
+        .catch(() => window.location.assign(ruta))
     }
 
     const onClick = (e) => {
@@ -98,10 +113,22 @@ function TransicionPagina() {
       if (!ocupadoRef.current) transicion(ruta)
     }
 
+    // Intención de navegar (cursor encima o dedo apoyado): adelanta la descarga
+    const onIntencion = (e) => {
+      const a = e.target.closest?.('a[href]')
+      if (!a || a.target === '_blank') return
+      const url = new URL(a.href, window.location.href)
+      if (url.origin === window.location.origin) precargar(url.pathname).catch(() => {})
+    }
+
     // Fase de captura en window: corre antes que el manejador de React
     window.addEventListener('click', onClick, true)
+    window.addEventListener('pointerover', onIntencion, { passive: true })
+    window.addEventListener('touchstart', onIntencion, { passive: true })
     return () => {
       window.removeEventListener('click', onClick, true)
+      window.removeEventListener('pointerover', onIntencion)
+      window.removeEventListener('touchstart', onIntencion)
       gsap.killTweensOf([sup, inf, linea, textos, raiz])
     }
   }, [navigate])

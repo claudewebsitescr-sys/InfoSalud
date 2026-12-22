@@ -1,15 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import AudioPlayer from './components/AudioPlayer.jsx'
 import Intro from './components/Intro.jsx'
 import TransicionPagina from './components/TransicionPagina.jsx'
+import LimiteError from './components/LimiteError.jsx'
 import Home from './pages/Home.jsx'
 import Proximamente from './pages/Proximamente.jsx'
-import SobreMi from './pages/SobreMi.jsx'
-import Contacto from './pages/Contacto.jsx'
+import { cargarContacto, cargarSobreMi, precargarEnReposo } from './lib/rutas.js'
 import { useSound } from './context/soundContext.js'
 import { desbloquearVoz } from './lib/welcomeVoice.js'
+
+// Páginas que se descargan bajo demanda (el inicio va en el paquete principal)
+const SobreMi = lazy(cargarSobreMi)
+const Contacto = lazy(cargarContacto)
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -70,19 +74,31 @@ function App() {
 
   const sitioVisible = fase === 'saliendo' || fase === 'listo'
 
+  // Con el sitio ya en pantalla, adelanta las demás páginas en tiempo libre
+  useEffect(() => {
+    if (!sitioVisible) return
+    precargarEnReposo()
+    const t = setTimeout(() => sessionStorage.removeItem('recarga-por-error'), 10000)
+    return () => clearTimeout(t)
+  }, [sitioVisible])
+
   return (
     <>
       {fase !== 'listo' && <Intro fase={fase} />}
       {sitioVisible && (
         <>
           <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/sobre-mi" element={<SobreMi />} />
-            <Route path="/contacto" element={<Contacto />} />
-            <Route path="/cursos" element={<Proximamente titulo="Cursos" />} />
-            <Route path="*" element={<Proximamente titulo="Página no encontrada" />} />
-          </Routes>
+          <LimiteError fallback={<Proximamente titulo="No se pudo cargar la página" />}>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/sobre-mi" element={<SobreMi />} />
+                <Route path="/contacto" element={<Contacto />} />
+                <Route path="/cursos" element={<Proximamente titulo="Cursos" />} />
+                <Route path="*" element={<Proximamente titulo="Página no encontrada" />} />
+              </Routes>
+            </Suspense>
+          </LimiteError>
           <AudioPlayer />
           <TransicionPagina />
         </>

@@ -97,7 +97,7 @@ function Foto({ foto, className = '' }) {
           <Cruz />
         </div>
       ) : (
-        <img src={foto.src} alt={foto.alt} loading="lazy" onError={() => setFalla(true)} />
+        <img src={foto.src} alt={foto.alt} loading="lazy" decoding="async" onError={() => setFalla(true)} />
       )}
     </figure>
   )

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Fotos originales en alta resolución (las optimizadas están en public/)
+fotos-originales

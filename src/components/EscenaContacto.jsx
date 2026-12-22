@@ -84,11 +84,14 @@ function EscenaContacto({ className = '' }) {
     const cont = contRef.current
     let renderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     } catch {
       return
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    // Escena a pantalla completa: en táctiles se limita la densidad para
+    // mantener 60 fps sin calentar el teléfono (la diferencia no se nota)
+    const tactil = window.matchMedia('(hover: none)').matches
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, tactil ? 1.5 : 2))
     cont.appendChild(renderer.domElement)
 
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -255,6 +258,7 @@ function EscenaContacto({ className = '' }) {
       })
       gradiente.dispose()
       renderer.dispose()
+      renderer.forceContextLoss()
       renderer.domElement.remove()
     }
   }, [])

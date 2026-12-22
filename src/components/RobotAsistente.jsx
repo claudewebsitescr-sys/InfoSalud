@@ -148,7 +148,7 @@ function RobotAsistente({ className = '' }) {
 
     let renderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     } catch {
       cont.classList.add('robot--sin-webgl')
       return
@@ -289,6 +289,8 @@ function RobotAsistente({ className = '' }) {
         }
       })
       renderer.dispose()
+      // Libera el contexto WebGL de inmediato (el navegador permite pocos a la vez)
+      renderer.forceContextLoss()
       renderer.domElement.remove()
     }
   }, [])
