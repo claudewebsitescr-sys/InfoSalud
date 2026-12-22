@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import gsap from 'gsap'
+import { alAbrirCortina, avisarEscenaLista } from '../lib/cortina.js'
 
 /*
  * Escena 3D de la página de Contacto: objetos médicos flotando en el
@@ -244,17 +245,21 @@ function EscenaContacto({ className = '' }) {
      * navegador lo permite), así la entrada de los objetos corre fluida
      * desde el primer cuadro en vez de congelarse un instante. */
     let vivo = true
+    let cancelarEntrada = () => {}
     renderer.domElement.style.opacity = '0'
     const arrancar = () => {
       if (!vivo) return
       gsap.ticker.add(tick)
       gsap.to(renderer.domElement, { opacity: 1, duration: 0.35, ease: 'power1.out' })
-      entrada()
+      avisarEscenaLista()
+      // Los objetos entran cuando se abre la cortina de transición
+      cancelarEntrada = alAbrirCortina(entrada)
     }
     renderer.compileAsync(scene, camera).then(arrancar, arrancar)
 
     return () => {
       vivo = false
+      cancelarEntrada()
       gsap.ticker.remove(tick)
       gsap.killTweensOf(renderer.domElement)
       window.removeEventListener('pointermove', onMove)

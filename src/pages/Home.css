@@ -587,8 +587,11 @@
     overscroll-behavior: none;
   }
 
+  /* dvh: siempre el alto real visible, aunque la barra del navegador
+     aparezca o desaparezca al volver a la página (sin franja blanca) */
   .hero {
     height: 100svh;
+    height: 100dvh;
     min-height: 0;
     padding: calc(var(--nav-h) + env(safe-area-inset-top)) 0 calc(min(64px, 8svh) + env(safe-area-inset-bottom));
     justify-content: center;

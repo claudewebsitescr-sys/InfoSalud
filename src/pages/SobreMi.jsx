@@ -16,8 +16,8 @@ const FOTOS = {
   retrato: { src: '/images/sobre-mi/Pacientes.jpg', alt: 'Atención centrada en el paciente' },
   ia: { src: '/images/sobre-mi/Ia.jpg', alt: 'Inteligencia artificial aplicada a la salud' },
   informatica: { src: '/images/sobre-mi/Informatica%20medica.jpg', alt: 'Informática médica e historias de salud electrónicas' },
-  datos: { src: '/images/sobre-mi/AnalisisDatos.jpg', alt: 'Análisis de datos en salud' },
-  investigacion: { src: '/images/sobre-mi/InvestigacionSalud.jpg', alt: 'Investigación científica en salud' },
+  datos: { src: '/images/sobre-mi/analisis-datos.jpg', alt: 'Análisis de datos en salud' },
+  investigacion: { src: '/images/sobre-mi/investigacion-salud.jpg', alt: 'Investigación científica en salud' },
   sistemas: { src: '/images/sobre-mi/SistemasInformacion.jpg', alt: 'Sistemas de información hospitalaria' },
 }
 
@@ -90,6 +90,11 @@ function Cruz({ className = '' }) {
 
 function Foto({ foto, className = '' }) {
   const [falla, setFalla] = useState(false)
+  const [reintento, setReintento] = useState(false)
+  // Si la foto no carga (red móvil inestable), se pide otra vez con otra URL
+  // una sola vez antes de mostrar el recuadro de respaldo
+  const alFallar = () => (reintento ? setFalla(true) : setReintento(true))
+  const src = reintento ? `${foto.src}?reintento=1` : foto.src
   return (
     <figure className={`sm-foto ${className}`}>
       {falla ? (
@@ -97,7 +102,7 @@ function Foto({ foto, className = '' }) {
           <Cruz />
         </div>
       ) : (
-        <img src={foto.src} alt={foto.alt} loading="lazy" decoding="async" onError={() => setFalla(true)} />
+        <img key={src} src={src} alt={foto.alt} loading="lazy" decoding="async" onError={alFallar} />
       )}
     </figure>
   )

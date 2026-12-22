@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import AudioPlayer from './components/AudioPlayer.jsx'
 import Intro from './components/Intro.jsx'
@@ -15,6 +15,18 @@ import { desbloquearVoz } from './lib/welcomeVoice.js'
 const SobreMi = lazy(cargarSobreMi)
 const Contacto = lazy(cargarContacto)
 
+// El sitio decide la posición del scroll (no el navegador): al volver atrás
+// no debe aparecer una página fija corrida con un hueco debajo
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+
+// Las páginas fijas en celular (inicio y contacto) siempre arriba del todo
+const reencuadrarFija = () => {
+  const raiz = document.documentElement
+  if (raiz.classList.contains('inicio-fijo') || raiz.classList.contains('contacto-fijo')) {
+    if (window.scrollY !== 0) window.scrollTo(0, 0)
+  }
+}
+
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const paginaCargada = () =>
@@ -28,6 +40,28 @@ const huboInteraccion = () => navigator.userActivation?.hasBeenActive ?? false
 // cargando → (esperando toque) → saliendo → listo
 function App() {
   const { iniciar } = useSound()
+  const location = useLocation()
+
+  // Cada cambio de página (también con el botón "atrás") empieza arriba
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.key])
+
+  // Al volver a la pestaña o a la app tras un rato, o si cambia el tamaño de
+  // la pantalla, las páginas fijas se reencuadran para verse completas
+  useEffect(() => {
+    const alVolver = () => {
+      if (document.visibilityState === 'visible') requestAnimationFrame(reencuadrarFija)
+    }
+    window.addEventListener('pageshow', alVolver)
+    window.addEventListener('resize', alVolver)
+    document.addEventListener('visibilitychange', alVolver)
+    return () => {
+      window.removeEventListener('pageshow', alVolver)
+      window.removeEventListener('resize', alVolver)
+      document.removeEventListener('visibilitychange', alVolver)
+    }
+  }, [])
   const [fase, setFase] = useState('cargando')
   const saliendoRef = useRef(false)
 

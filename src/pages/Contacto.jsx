@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
+import { alAbrirCortina } from '../lib/cortina.js'
 import './Contacto.css'
 
 gsap.registerPlugin(SplitText)
@@ -61,18 +62,22 @@ function Contacto() {
     const mm = gsap.matchMedia()
     mm.add(
       '(prefers-reduced-motion: no-preference)',
-      () => {
-        const titulo = SplitText.create('.ct-titulo', {
-          type: 'words',
-          mask: 'words',
-          wordsClass: 'ct-palabra',
+      (contexto) => {
+        // La entrada del texto arranca cuando se abre la cortina de transición
+        const lanzar = contexto.add('entrada', () => {
+          const titulo = SplitText.create('.ct-titulo', {
+            type: 'words',
+            mask: 'words',
+            wordsClass: 'ct-palabra',
+          })
+          gsap
+            .timeline({ defaults: { ease: 'expo.out' }, delay: 0.35 })
+            .from(titulo.words, { yPercent: 110, duration: 1.3, stagger: 0.06 })
+            .from('.ct-sub', { autoAlpha: 0, y: 14, duration: 1 }, 0.5)
+            .from('.ct-cta', { autoAlpha: 0, y: 16, scale: 0.96, duration: 1 }, 0.65)
+            .from('.ct-redes > *', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.85)
         })
-        gsap
-          .timeline({ defaults: { ease: 'expo.out' }, delay: 0.35 })
-          .from(titulo.words, { yPercent: 110, duration: 1.3, stagger: 0.06 })
-          .from('.ct-sub', { autoAlpha: 0, y: 14, duration: 1 }, 0.5)
-          .from('.ct-cta', { autoAlpha: 0, y: 16, scale: 0.96, duration: 1 }, 0.65)
-          .from('.ct-redes > *', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.85)
+        return alAbrirCortina(lanzar)
       },
       raizRef.current,
     )

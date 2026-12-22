@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { descifrar } from '../lib/descifrar.js'
 import { precargar } from '../lib/rutas.js'
+import { abrirCortina, cerrarCortina, esperarEscena, marcarEscenaPendiente } from '../lib/cortina.js'
 import './TransicionPagina.css'
 
 const NOMBRES = {
@@ -49,6 +50,7 @@ function TransicionPagina() {
       const nombre = NOMBRES[ruta] ?? 'InfoSalud'
       destino.textContent = nombre
       const progreso = { v: 0 }
+      cerrarCortina()
       // La descarga empieza ya, mientras la cortina se cierra
       const lista = precargar(ruta)
 
@@ -72,8 +74,9 @@ function TransicionPagina() {
         )
 
       // Apertura: se arma aparte y arranca solo cuando la página nueva ya está
-      const abrir = () =>
-        gsap
+      const abrir = () => {
+        abrirCortina() // la página nueva lanza su entrada justo ahora
+        return gsap
           .timeline({
             onComplete: () => {
               gsap.set(raiz, { visibility: 'hidden' })
@@ -85,12 +88,23 @@ function TransicionPagina() {
           .to(linea, { scaleX: 0, transformOrigin: '50% 50%', duration: 0.35, ease: 'power3.in' }, 0.11)
           .to(sup, { yPercent: -101, duration: 0.65, ease: 'expo.inOut' }, 0.23)
           .to(inf, { yPercent: 101, duration: 0.65, ease: 'expo.inOut' }, 0.23)
+      }
 
       // Cambio de página bajo la cortina (si la página aún no llegó, espera cerrada)
       Promise.all([lista, cierre.then()])
-        .then(() => {
+        .then(async () => {
+          const conEscena = ruta === '/contacto'
+          if (conEscena) marcarEscenaPendiente()
           navigate(ruta)
           window.scrollTo({ top: 0, behavior: 'instant' })
+          if (conEscena) {
+            // Contacto: la cortina espera a que la escena 3D esté lista para
+            // que todo aparezca junto y fluido (con un tope por si tarda).
+            // En celular se sostiene un instante más para que arranque suave.
+            const movil = window.matchMedia('(max-width: 760px)').matches
+            const minimo = new Promise((r) => setTimeout(r, movil ? 450 : 150))
+            await Promise.all([esperarEscena(movil ? 2500 : 1500), minimo])
+          }
           abrir()
         })
         .catch(() => window.location.assign(ruta))
