@@ -98,12 +98,13 @@ function TransicionPagina() {
           navigate(ruta)
           window.scrollTo({ top: 0, behavior: 'instant' })
           if (conEscena) {
-            // Contacto: la cortina espera a que la escena 3D esté lista para
-            // que todo aparezca junto y fluido (con un tope por si tarda).
-            // En celular se sostiene un instante más para que arranque suave.
+            // Contacto: la cortina da tiempo a que la escena 3D se prepare a
+            // escondidas. En celular el tope es corto: el texto nunca espera
+            // de más y, si el teléfono es lento, la escena aparece después
+            // con un fundido suave, sin trabar nada.
             const movil = window.matchMedia('(max-width: 760px)').matches
-            const minimo = new Promise((r) => setTimeout(r, movil ? 450 : 150))
-            await Promise.all([esperarEscena(movil ? 2500 : 1500), minimo])
+            const minimo = new Promise((r) => setTimeout(r, movil ? 250 : 150))
+            await Promise.all([esperarEscena(movil ? 900 : 1500), minimo])
           }
           abrir()
         })

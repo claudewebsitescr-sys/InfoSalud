@@ -249,11 +249,18 @@ function EscenaContacto({ className = '' }) {
     renderer.domElement.style.opacity = '0'
     const arrancar = () => {
       if (!vivo) return
-      gsap.ticker.add(tick)
-      gsap.to(renderer.domElement, { opacity: 1, duration: 0.35, ease: 'power1.out' })
-      avisarEscenaLista()
-      // Los objetos entran cuando se abre la cortina de transición
-      cancelarEntrada = alAbrirCortina(entrada)
+      // Primer cuadro invisible: sube las figuras a la tarjeta gráfica ahora,
+      // así el primer cuadro visible ya no tiene ese pequeño tirón
+      camera.lookAt(0, 0, 0)
+      renderer.render(scene, camera)
+      requestAnimationFrame(() => {
+        if (!vivo) return
+        gsap.ticker.add(tick)
+        gsap.to(renderer.domElement, { opacity: 1, duration: movil ? 0.5 : 0.35, ease: 'power1.out' })
+        avisarEscenaLista()
+        // Los objetos entran cuando se abre la cortina (o ya, si está abierta)
+        cancelarEntrada = alAbrirCortina(entrada)
+      })
     }
     renderer.compileAsync(scene, camera).then(arrancar, arrancar)
 

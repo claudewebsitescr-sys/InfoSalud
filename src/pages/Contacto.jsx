@@ -62,22 +62,22 @@ function Contacto() {
     const mm = gsap.matchMedia()
     mm.add(
       '(prefers-reduced-motion: no-preference)',
-      (contexto) => {
-        // La entrada del texto arranca cuando se abre la cortina de transición
-        const lanzar = contexto.add('entrada', () => {
-          const titulo = SplitText.create('.ct-titulo', {
-            type: 'words',
-            mask: 'words',
-            wordsClass: 'ct-palabra',
-          })
-          gsap
-            .timeline({ defaults: { ease: 'expo.out' }, delay: 0.35 })
-            .from(titulo.words, { yPercent: 110, duration: 1.3, stagger: 0.06 })
-            .from('.ct-sub', { autoAlpha: 0, y: 14, duration: 1 }, 0.5)
-            .from('.ct-cta', { autoAlpha: 0, y: 16, scale: 0.96, duration: 1 }, 0.65)
-            .from('.ct-redes > *', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, 0.85)
+      () => {
+        // Todo se prepara ya (detrás de la cortina): dividir el título y dejar
+        // la animación lista en pausa. Al abrirse la cortina solo se reproduce,
+        // así el primer cuadro visible es liviano y la entrada corre fluida.
+        const titulo = SplitText.create('.ct-titulo', {
+          type: 'words',
+          mask: 'words',
+          wordsClass: 'ct-palabra',
         })
-        return alAbrirCortina(lanzar)
+        const entrada = gsap
+          .timeline({ paused: true, defaults: { ease: 'expo.out' } })
+          .from(titulo.words, { yPercent: 110, duration: 1.3, stagger: 0.06 }, 0.35)
+          .from('.ct-sub', { autoAlpha: 0, y: 14, duration: 1 }, 0.85)
+          .from('.ct-cta', { autoAlpha: 0, y: 16, scale: 0.96, duration: 1 }, 1)
+          .from('.ct-redes > *', { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.08 }, 1.2)
+        return alAbrirCortina(() => entrada.play())
       },
       raizRef.current,
     )

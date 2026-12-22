@@ -346,6 +346,14 @@
   .ct-grano {
     will-change: transform;
   }
+
+  /* Sin desenfoque de fondo sobre la escena 3D (se recalculaba en cada
+     cuadro y trababa el celular): fondo equivalente, mismo aspecto */
+  .ct-red {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(27, 55, 89, 0.86);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
