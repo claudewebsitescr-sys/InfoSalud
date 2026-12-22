@@ -120,6 +120,8 @@ function NeuralField({ className = '' }) {
     }
 
     const onMove = (e) => {
+      // Con el dedo (celular) la red no reacciona: solo con mouse o lápiz
+      if (e.pointerType === 'touch') return
       const rect = canvas.getBoundingClientRect()
       mouse.x = e.clientX - rect.left
       mouse.y = e.clientY - rect.top

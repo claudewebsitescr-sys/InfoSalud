@@ -11,10 +11,12 @@ const ENLACES = [
 
 function Navbar() {
   const location = useLocation()
-  // El menú móvil se cierra solo al cambiar de página
-  const [openPath, setOpenPath] = useState(null)
-  const open = openPath === location.pathname
-  const setOpen = (fn) => setOpenPath(fn(open) ? location.pathname : null)
+  // El menú móvil se cierra solo en cualquier navegación. Se usa la clave
+  // única de cada visita (no la ruta): así al volver a una página donde
+  // antes se abrió, el menú no reaparece abierto encima.
+  const [openKey, setOpenKey] = useState(null)
+  const open = openKey === location.key
+  const setOpen = (fn) => setOpenKey(fn(open) ? location.key : null)
 
   return (
     <header
