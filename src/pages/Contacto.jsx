@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { alAbrirCortina } from '../lib/cortina.js'
+import LimiteError from '../components/LimiteError.jsx'
 import './Contacto.css'
 
 gsap.registerPlugin(SplitText)
@@ -10,13 +11,16 @@ gsap.registerPlugin(SplitText)
 const EscenaContacto = lazy(() => import('../components/EscenaContacto.jsx'))
 
 /*
- * Cambia aquí tu usuario de Instagram (sin @).
- * Todos los botones de la página usan este valor.
+ * Instagram:
+ * - INSTAGRAM_CUENTA: el usuario real de la cuenta (sin @), el de los enlaces.
+ * - INSTAGRAM_USUARIO: el nombre que se muestra en el botón.
+ * Siempre entre comillas.
  */
+const INSTAGRAM_CUENTA = 'infosalud_ai'
 const INSTAGRAM_USUARIO = 'InfoSalud'
 
-const INSTAGRAM_PERFIL = `https://www.instagram.com/${infosalud_ai}/`
-const INSTAGRAM_MENSAJE = `https://ig.me/m/${infosalud_ai}`
+const INSTAGRAM_PERFIL = `https://www.instagram.com/${INSTAGRAM_CUENTA}/`
+const INSTAGRAM_MENSAJE = `https://ig.me/m/${INSTAGRAM_CUENTA}`
 
 function IconoInstagram() {
   return (
@@ -87,9 +91,12 @@ function Contacto() {
   return (
     <main className="ct" ref={raizRef}>
       <div className="ct-fondo" aria-hidden="true" />
-      <Suspense fallback={null}>
-        <EscenaContacto className="ct-escena" />
-      </Suspense>
+      {/* Si la escena 3D falla, la página se muestra igual sin ella */}
+      <LimiteError fallback={null}>
+        <Suspense fallback={null}>
+          <EscenaContacto className="ct-escena" />
+        </Suspense>
+      </LimiteError>
       <div className="ct-grano" aria-hidden="true" />
 
       <section className="ct-centro">

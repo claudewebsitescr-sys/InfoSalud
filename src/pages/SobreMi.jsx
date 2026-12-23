@@ -174,6 +174,34 @@ function SobreMi() {
     return () => ro.disconnect()
   }, [])
 
+  // Celular: mientras la foto del paciente ocupa la pantalla, se quita la
+  // franja oscura del nav; el logo y el menú siguen visibles encima
+  useEffect(() => {
+    const html = document.documentElement
+    const film = document.querySelector('.sm-film')
+    const movil = window.matchMedia('(max-width: 760px)')
+    if (!film) return
+    let raf = 0
+    const revisar = () => {
+      raf = 0
+      const r = film.getBoundingClientRect()
+      // La franja vuelve solo cuando la foto ya salió por completo de la pantalla
+      html.classList.toggle('film-completo', movil.matches && r.top <= 0 && r.bottom > 0)
+    }
+    const pedir = () => {
+      if (!raf) raf = requestAnimationFrame(revisar)
+    }
+    revisar()
+    window.addEventListener('scroll', pedir, { passive: true })
+    window.addEventListener('resize', pedir)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', pedir)
+      window.removeEventListener('resize', pedir)
+      html.classList.remove('film-completo')
+    }
+  }, [])
+
   useLayoutEffect(() => {
     const raiz = raizRef.current
     const mm = gsap.matchMedia()

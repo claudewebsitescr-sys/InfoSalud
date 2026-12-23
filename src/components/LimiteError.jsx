@@ -1,26 +1,26 @@
 import { Component } from 'react'
+import { esErrorDeCarga, recargarPorError } from '../lib/recarga.js'
 
 /*
  * Contiene los errores de una parte de la página para que no se caiga
- * todo el sitio. Si falla la descarga de un archivo (por ejemplo tras
- * publicar una versión nueva), recarga una sola vez para traer la última.
+ * todo el sitio. Si falla la descarga de un archivo, recarga para traer
+ * la última versión. Al cambiar de página (prop "reinicio") se intenta
+ * de nuevo, así un error no queda pegado.
  */
-const esErrorDeCarga = (err) =>
-  /dynamically imported module|Importing a module script failed|Failed to fetch/i.test(String(err?.message ?? err))
-
 class LimiteError extends Component {
-  state = { error: false }
+  state = { error: false, reinicio: this.props.reinicio }
 
   static getDerivedStateFromError() {
     return { error: true }
   }
 
+  static getDerivedStateFromProps(props, state) {
+    if (props.reinicio !== state.reinicio) return { error: false, reinicio: props.reinicio }
+    return null
+  }
+
   componentDidCatch(err) {
-    if (esErrorDeCarga(err) && !sessionStorage.getItem('recarga-por-error')) {
-      sessionStorage.setItem('recarga-por-error', '1')
-      window.location.reload()
-      return
-    }
+    if (esErrorDeCarga(err) && recargarPorError()) return
     console.error(err)
   }
 

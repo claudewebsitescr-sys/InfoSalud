@@ -131,11 +131,11 @@ function EscenaContacto({ className = '' }) {
     const items = OBJETOS.filter((_, i) => !movil || i % 3 !== 2).map((o, i) => {
       let obj
       if (o.tipo === 'roca') {
-        obj = conContorno(geoRoca(0.7, i * 1.7 + 1), toon(o.color, { flatShading: true }), 1.06)
+        obj = conContorno(geoRoca(0.7, i * 1.7 + 1), toon(o.color), 1.06)
       } else if (o.tipo === 'capsula') {
         obj = conContorno(geos.capsula, toon(0xffffff, { vertexColors: true }), 1.1)
       } else if (o.tipo === 'cristal') {
-        obj = conContorno(geos.cristal, toon(o.color, { flatShading: true }), 1.1)
+        obj = conContorno(geos.cristal, toon(o.color), 1.1)
         obj.scale.y = 1.4
       } else {
         const mat = toon(o.color)
@@ -164,7 +164,7 @@ function EscenaContacto({ className = '' }) {
     })
 
     // Planeta grande asomando por la esquina inferior izquierda
-    const planeta = conContorno(geoRoca(4.2, 3), toon(COLOR.noche, { flatShading: true }), 1.02)
+    const planeta = conContorno(geoRoca(4.2, 3), toon(COLOR.noche), 1.02)
     scene.add(planeta)
 
     /* ---------- Posiciones responsivas ---------- */

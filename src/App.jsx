@@ -122,7 +122,7 @@ function App() {
       {sitioVisible && (
         <>
           <Navbar />
-          <LimiteError fallback={<Proximamente titulo="No se pudo cargar la página" />}>
+          <LimiteError reinicio={location.pathname} fallback={<Proximamente titulo="No se pudo cargar la página" />}>
             <Suspense fallback={null}>
               <Routes>
                 <Route path="/" element={<Home />} />

@@ -438,3 +438,11 @@
 
   .nav--open .nav__toggle span { background: var(--crema); }
 }
+
+/* Sobre mí en celular: con la foto del paciente a pantalla completa no hay
+   franja oscura; el logo y el menú quedan flotando sobre la imagen */
+@media (max-width: 760px) {
+  html.film-completo .nav::before {
+    opacity: 0;
+  }
+}
