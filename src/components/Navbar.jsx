@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import './Navbar.css'
@@ -17,6 +17,12 @@ function Navbar() {
   if (menu.key !== location.key) setMenu({ key: location.key, abierto: false })
   const open = menu.key === location.key && menu.abierto
   const setOpen = (fn) => setMenu({ key: location.key, abierto: fn(open) })
+
+  // Con el menú abierto el control de música (fuera del nav) cambia de color
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-abierto', open)
+    return () => document.documentElement.classList.remove('menu-abierto')
+  }, [open])
 
   return (
     <header
@@ -37,6 +43,7 @@ function Navbar() {
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
           onClick={() => setOpen((v) => !v)}
         >
+          <span />
           <span />
           <span />
         </button>

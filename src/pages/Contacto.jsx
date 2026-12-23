@@ -13,10 +13,10 @@ const EscenaContacto = lazy(() => import('../components/EscenaContacto.jsx'))
  * Cambia aquí tu usuario de Instagram (sin @).
  * Todos los botones de la página usan este valor.
  */
-const INSTAGRAM_USUARIO = 'tu_usuario'
+const INSTAGRAM_USUARIO = 'InfoSalud'
 
-const INSTAGRAM_PERFIL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`
-const INSTAGRAM_MENSAJE = `https://ig.me/m/${INSTAGRAM_USUARIO}`
+const INSTAGRAM_PERFIL = `https://www.instagram.com/${infosalud_ai}/`
+const INSTAGRAM_MENSAJE = `https://ig.me/m/${infosalud_ai}`
 
 function IconoInstagram() {
   return (

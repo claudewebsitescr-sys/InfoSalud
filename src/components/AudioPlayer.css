@@ -250,3 +250,17 @@
     height: 44px;
   }
 }
+
+/* Con el menú móvil abierto (fondo de imagen oscura) */
+@media (max-width: 760px) {
+  html.menu-abierto .player {
+    background: rgba(2, 8, 20, 0.45);
+    border-color: rgba(240, 235, 222, 0.25);
+    box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  }
+
+  html.menu-abierto .player__btn {
+    background: #f0ebde;
+    color: #061a2b;
+  }
+}

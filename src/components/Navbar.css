@@ -232,10 +232,16 @@
   transition: transform 0.4s var(--ease-out);
 }
 
-.nav__toggle span:first-child { transform: translateY(-4px); }
-.nav__toggle span:last-child { transform: translateY(4px); }
+.nav__toggle span {
+  top: calc(50% - 0.75px);
+}
+
+.nav__toggle span:first-child { transform: translateY(-6px); }
+.nav__toggle span:nth-child(2) { transition: opacity 0.25s var(--ease-out); }
+.nav__toggle span:last-child { transform: translateY(6px); }
 
 .nav--open .nav__toggle span:first-child { transform: rotate(45deg); }
+.nav--open .nav__toggle span:nth-child(2) { opacity: 0; }
 .nav--open .nav__toggle span:last-child { transform: rotate(-45deg); }
 
 @media (max-width: 760px) {
@@ -393,4 +399,42 @@
   .nav--contacto::before {
     display: none;
   }
+}
+
+/* ---------- Menú móvil con imagen de fondo ---------- */
+@media (max-width: 760px) {
+  .nav__menu,
+  .nav--oscuro .nav__menu {
+    background:
+      linear-gradient(180deg, rgba(2, 8, 20, 0.55) 0%, rgba(2, 8, 20, 0.35) 45%, rgba(2, 8, 20, 0.6) 100%),
+      #020814 url('/images/menu-movil.jpg') center / cover no-repeat;
+  }
+
+  .nav--open {
+    --crema: #f0ebde;
+  }
+
+  .nav--open .logo__word { color: var(--crema); }
+  .nav--open .logo__word span { color: var(--blue-400); }
+
+  .nav--open .nav__link {
+    color: var(--crema);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .nav--open .nav__link::before { background: var(--blue-400); }
+
+  .nav--open .nav__link--cta {
+    color: #061a2b;
+    background: var(--crema);
+    text-shadow: none;
+    box-shadow: 0 12px 34px -12px rgba(92, 157, 255, 0.7);
+  }
+
+  .nav--open .nav__toggle {
+    background: rgba(2, 8, 20, 0.35);
+    border-color: rgba(240, 235, 222, 0.28);
+  }
+
+  .nav--open .nav__toggle span { background: var(--crema); }
 }
