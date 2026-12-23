@@ -13,7 +13,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
  * (o cambia las rutas). Mientras no existan se muestra un recuadro de respaldo.
  */
 const FOTOS = {
-  retrato: { src: '/images/sobre-mi/Pacientes.jpg', alt: 'Atención centrada en el paciente' },
+  retrato: {
+    src: '/images/sobre-mi/Pacientes.jpg',
+    // En celular se usa una versión vertical de la misma foto
+    movil: '/images/sobre-mi/pacientes-movil.jpg',
+    alt: 'Atención centrada en el paciente',
+  },
   ia: { src: '/images/sobre-mi/Ia.jpg', alt: 'Inteligencia artificial aplicada a la salud' },
   informatica: { src: '/images/sobre-mi/Informatica%20medica.jpg', alt: 'Informática médica e historias de salud electrónicas' },
   datos: { src: '/images/sobre-mi/analisis-datos.jpg', alt: 'Análisis de datos en salud' },
@@ -94,15 +99,22 @@ function Foto({ foto, className = '' }) {
   // Si la foto no carga (red móvil inestable), se pide otra vez con otra URL
   // una sola vez antes de mostrar el recuadro de respaldo
   const alFallar = () => (reintento ? setFalla(true) : setReintento(true))
-  const src = reintento ? `${foto.src}?reintento=1` : foto.src
+  const sufijo = reintento ? '?reintento=1' : ''
+  const src = foto.src + sufijo
+  const img = <img key={src} src={src} alt={foto.alt} loading="lazy" decoding="async" onError={alFallar} />
   return (
     <figure className={`sm-foto ${className}`}>
       {falla ? (
         <div className="sm-foto__respaldo" role="img" aria-label={foto.alt}>
           <Cruz />
         </div>
+      ) : foto.movil ? (
+        <picture key={src}>
+          <source media="(max-width: 560px)" srcSet={foto.movil + sufijo} />
+          {img}
+        </picture>
       ) : (
-        <img key={src} src={src} alt={foto.alt} loading="lazy" decoding="async" onError={alFallar} />
+        img
       )}
     </figure>
   )

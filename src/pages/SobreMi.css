@@ -433,6 +433,10 @@ a:focus-visible .rodar__b {
   background: var(--noche-2);
 }
 
+.sm-foto picture {
+  display: contents;
+}
+
 .sm-foto img {
   width: 100%;
   height: 100%;
@@ -674,9 +678,9 @@ a:focus-visible .rodar__b {
     padding-bottom: 120px;
   }
 
-  /* Primera foto: en vertical se centra en el paciente de la pantalla */
+  /* Primera foto: en celular se usa la versión vertical, centrada */
   .sm-film__marco .sm-foto img {
-    object-position: 28% 50%;
+    object-position: 50% 50%;
   }
 
   /* Espacio para que el botón de música no tape la marca final */
